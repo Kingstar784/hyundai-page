@@ -1,0 +1,1682 @@
+<!D<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>현대해상 건강보험 — 건강보험 보장 분석 &amp; 설계 시뮬레이터</title>
+  <style>
+    :root {
+      --bg: #0f2419;
+      --surface: #163123;
+      --surface-2: #1c3d2c;
+      --card-light: #e8efe9;
+      --ink: #eef5f0;
+      --muted: #a4bfb0;
+      --ink-dark: #142b1f;
+      --muted-dark: #4b6356;
+      --accent: #38b276;
+      --accent-2: #68d391;
+      --warn: #f6ad55;
+      --danger: #fc8181;
+      --border: rgba(238, 245, 240, 0.14);
+      --radius: 14px;
+    }     * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }     body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 96px;
+    }     .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }     /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 36, 25, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }     .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }     .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }     .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(104, 211, 145, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--accent-2);
+      font-size: 18px;
+      flex-shrink: 0;
+    }     .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.2px;
+    }     .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }     .badge-unofficial {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      white-space: nowrap;
+    }     /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 0 16px;
+      max-width: 720px;
+      margin: 0 auto;
+      overflow-x: auto;
+    }     .tab-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 12px;
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      white-space: nowrap;
+    }     .tab-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent-2);
+    }     .tab-panel {
+      display: none;
+      padding-top: 16px;
+    }     .tab-panel.active {
+      display: block;
+    }     /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }     .card-light {
+      background: var(--card-light);
+      color: var(--ink-dark);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }     .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 6px;
+    }     .card-light .eyebrow {
+      color: #1f6e46;
+    }     h1, h2, h3 {
+      margin: 0 0 8px;
+      letter-spacing: -0.3px;
+    }     h2 {
+      font-size: 20px;
+    }     h3 {
+      font-size: 15px;
+    }     .desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }     .card-light .desc {
+      color: var(--muted-dark);
+    }     /* Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }     .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }     @media (max-width: 520px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }     label.field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }     input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid rgba(238, 245, 240, 0.22);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }     input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-2);
+    }     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }     .btn:hover {
+      border-color: rgba(104, 211, 145, 0.5);
+    }     .btn-primary {
+      background: var(--accent);
+      color: #081a10;
+      border-color: var(--accent);
+    }     .btn-danger {
+      background: rgba(252, 129, 129, 0.12);
+      color: var(--danger);
+      border-color: rgba(252, 129, 129, 0.35);
+      padding: 6px 9px;
+      font-size: 12px;
+    }     .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }     /* Coverage List */
+    .cov-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin: 14px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }     .cov-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }     .cov-item.disabled {
+      opacity: 0.55;
+    }     .cov-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }     .cov-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+      flex: 1;
+    }     .cov-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }     .cov-name {
+      font-weight: 700;
+      font-size: 14px;
+    }     .cov-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }     .cov-est {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent-2);
+      white-space: nowrap;
+    }     .cov-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-left: 27px;
+    }     .amount-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 210px;
+    }     .amount-box input {
+      text-align: right;
+      padding: 6px 8px;
+      font-size: 13px;
+    }     .unit {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }     /* Stats & Table */
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }     .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }     .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+    }     .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 3px;
+    }     .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 10px;
+    }     table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 13px;
+    }     th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }     th {
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }     td.num, th.num {
+      text-align: right;
+    }     td input[type="number"] {
+      width: 92px;
+      padding: 5px 7px;
+      font-size: 13px;
+      text-align: right;
+    }     /* Sticky Summary Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: rgba(15, 36, 25, 0.97);
+      border-top: 1px solid rgba(104, 211, 145, 0.35);
+      padding: 10px 16px;
+    }     .sticky-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }     .sticky-main {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-2);
+    }     .sticky-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }     .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #081a10;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      z-index: 40;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>   <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">+</div>
+        <div>
+          <div class="brand-title">현대해상 건강보험</div>
+          <div class="brand-sub">HEALTH PLAN STUDIO</div>
+        </div>
+      </div>
+      <div class="badge-unofficial">■ 비공식 예시 도구</div>
+    </div>
+    <nav class="tabs" aria-label="주요 메뉴">
+      <button class="tab-btn active" data-tab="sim">설계 시뮬레이터</button>
+      <button class="tab-btn" data-tab="analysis">보장 분석</button>
+      <button class="tab-btn" data-tab="guide">이용 안내</button>
+    </nav>
+  </header>   <main class="container">
+    <!-- TAB 1: 설계 시뮬레이터 -->
+    <section id="tab-sim" class="tab-panel active">
+      <div class="card">
+        <div class="eyebrow">01 · CLIENT DRAFT SETUP</div>
+        <h2>상담 초안 조건 설정</h2>
+        <p class="desc">나이·납입기간·월 희망예산에 맞춰 담보 구성 비율과 상담 초안을 잡아 보세요. (예시 계산용이며 정식 견적이 아닙니다.)</p>         <div class="grid-3">
+          <div>
+            <label class="field-label" for="clientAge">고객 나이 (만/세)</label>
+            <input id="clientAge" type="number" min="1" max="90" value="35" />
+          </div>
+          <div>
+            <label class="field-label" for="payYears">납입 기간 (년)</label>
+            <input id="payYears" type="number" min="5" max="40" value="20" />
+          </div>
+          <div>
+            <label class="field-label" for="targetBudget">월 희망 예산 (원)</label>
+            <input id="targetBudget" type="number" min="0" step="5000" value="120000" />
+          </div>
+        </div>         <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnAddExtraPack">추가 보장 예시 불러오기</button>
+          <button type="button" class="btn" id="btnResetDefault">기본 8종으로 초기화</button>
+        </div>
+      </div>       <!-- 새 담보 직접 추가 폼 -->
+      <div class="card">
+        <div class="eyebrow">CUSTOM COVERAGE</div>
+        <h3>원하는 담보 직접 추가하기</h3>
+        <p class="desc">상담 중 필요한 특약을 직접 넣고 뺄 수 있습니다. 추가한 항목은 보장 분석 탭에도 함께 반영됩니다.</p>         <div class="grid-2">
+          <div>
+            <label class="field-label" for="newName">담보명</label>
+            <input id="newName" type="text" placeholder="예: 표적항암약물허가치료" />
+          </div>
+          <div>
+            <label class="field-label" for="newGroup">보장 구분</label>
+            <select id="newGroup">
+              <option value="core">1축 · 핵심 진단 및 치료</option>
+              <option value="care">2축 · 간병 및 장기 회복</option>
+              <option value="daily">3축 · 일상생활·상해 리스크</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="newAmount">예시 가입액 (만원 또는 만원/일)</label>
+            <input id="newAmount" type="number" min="0" value="1000" />
+          </div>
+          <div>
+            <label class="field-label" for="newRate">가상 단가 (만원당 월 예시원)</label>
+            <input id="newRate" type="number" min="0" step="0.1" value="1.0" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnAddCoverage">+ 담보 목록에 추가</button>
+        </div>
+      </div>       <!-- 담보 목록 -->
+      <div class="card">
+        <div class="eyebrow">COVERAGE ITEMS</div>
+        <h3>담보 선택 및 금액 조정</h3>
+        <p class="desc">체크를 켜고 끄거나 금액을 수정해 보세요. 우측 <strong>삭제</strong>로 목록에서 뺄 수도 있습니다.</p>
+        <div id="coverageList"></div>
+      </div>       <!-- 상담 화법 초안 생성기 -->
+      <div class="card">
+        <div class="eyebrow">COUNSELING SCRIPT DRAFT</div>
+        <h3>선택 담보 기반 상담 화법 메모</h3>
+        <p class="desc">현재 체크된 담보와 예산 차이를 바탕으로 상담 시 설명 순서를 정리한 초안입니다.</p>
+        <textarea id="scriptOutput" rows="8" readonly></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnCopyScript">상담 화법 복사하기</button>
+        </div>
+      </div>
+    </section>     <!-- TAB 2: 보장 분석 -->
+    <section id="tab-analysis" class="tab-panel">
+      <div class="card">
+        <div class="eyebrow">COVERAGE CHECK</div>
+        <h2>기존 보장 분석</h2>
+        <p class="desc">현재 가입액과 목표 가입액을 입력해 설계 추가 전후 도달 담보 수를 비교하세요.</p>         <div class="stats-3">
+          <div class="stat-box">
+            <div class="stat-label">현재 목표액 도달</div>
+            <div class="stat-val" id="statBefore">0 / 0개</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">설계 추가 후 도달</div>
+            <div class="stat-val" id="statAfter">0 / 0개</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">추가 후 목표 미달</div>
+            <div class="stat-val" id="statRemain">0개</div>
+          </div>
+        </div>         <div class="btn-row">
+          <button type="button" class="btn" id="btnDownloadCsv">비교 결과 다운로드 (CSV)</button>
+        </div>         <p class="desc" style="margin-top:12px; margin-bottom:4px;">표를 옆으로 밀면 목표 가입액과 추가·부족액을 확인할 수 있습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>담보명</th>
+                <th class="num">현재 가입액</th>
+                <th class="num">시뮬 추가액</th>
+                <th class="num">추가 후 합계</th>
+                <th class="num">목표 가입액</th>
+                <th class="num">과부족</th>
+              </tr>
+            </thead>
+            <tbody id="analysisBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>     <!-- TAB 3: 이용 안내 -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="card-light">
+        <div class="eyebrow">01 · HEALTH COVERAGE PLANNER</div>
+        <h1>건강보험 보장 분석 &amp; 설계 시뮬레이터</h1>
+        <p class="desc">내 보장에 필요한 담보를 비교하고, 월 예산에 맞는 구성을 시험해 보세요.</p>
+      </div>       <div class="card">
+        <div class="eyebrow">REFERENCE NOTES</div>
+        <h2>이용 안내</h2>
+        <p class="desc">예시 결과를 해석하고 실제 계약을 확인하는 방법입니다.</p>
+        <p class="desc"><strong>1. 설계 조건 설정:</strong> 나이와 월 예산을 입력하고, 담보별 보장액을 조정하세요.</p>
+        <p class="desc"><strong>2. 현재 보장과 비교:</strong> 현재 가입액과 목표액을 같은 단위로 입력해 빈틈을 확인하세요.</p>
+        <p class="desc"><strong>3. 약관 확인:</strong> 정확한 보장 범위와 지급 조건은 현대해상 공식 상품·약관 기준을 확인하세요.</p>
+      </div>       <div class="card">
+        <div class="eyebrow">CALCULATION &amp; LIMITS</div>
+        <h3>계산 기준과 한계</h3>
+        <p class="desc">
+          이 앱은 현대해상과 제휴하지 않은 독립 상담 초안 도구입니다.
+          예시 월 보험료는 선택한 담보별로 <strong>보장액(만원) × 가상 단가 × 나이 계수</strong>를 계산하고,
+          각각 100원 단위로 반올림한 뒤 합산합니다. 나이 계수는 35세 기준 1이며 한 살당 0.01씩 달라지는 가정입니다.
+        </p>
+        <p class="desc">
+          예시 총 납입액은 월 보험료에 12와 납입 연수를 곱한 값입니다.
+          정식 보험료 견적, 가입 가능 여부 또는 보험금 지급 판단에는 사용할 수 없습니다.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://www.hi.co.kr" target="_blank" rel="noopener noreferrer">
+            현대해상 공식 홈페이지 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>   <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div>
+        <div class="sticky-main" id="stickyMonthly">예시 월 0원</div>
+        <div class="sticky-sub" id="stickySummary">총 납입 예시 0원 · 예산 대비 0원</div>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnToAnalysis">보장 분석 보기</button>
+    </div>
+  </div>   <script>
+    const STORAGE_KEY = "hi_health_sim_state_v1";     const BASE_COVERAGES = [
+      { id: "ca_gen", group: "core", name: "일반암 진단비", unit: "만원", amount: 3000, rate: 0.93, current: 2000, goal: 5000, enabled: true },
+      { id: "ca_sim", group: "core", name: "유사암 진단비", unit: "만원", amount: 600, rate: 0.62, current: 300, goal: 1000, enabled: true },
+      { id: "cvd", group: "core", name: "뇌혈관질환 진단비", unit: "만원", amount: 2000, rate: 0.96, current: 1000, goal: 3000, enabled: true },
+      { id: "ihd", group: "core", name: "허혈성심장질환 진단비", unit: "만원", amount: 2000, rate: 0.89, current: 1000, goal: 3000, enabled: true },
+      { id: "surg_dis", group: "care", name: "질병 수술비", unit: "만원/회", amount: 30, rate: 21.0, current: 20, goal: 50, enabled: true },
+      { id: "hosp_day", group: "care", name: "입원 일당", unit: "만원/일", amount: 3, rate: 160.0, current: 1, goal: 4, enabled: true },
+      { id: "surg_inj", group: "daily", name: "상해 수술비", unit: "만원/회", amount: 50, rate: 8.8, current: 0, goal: 50, enabled: true },
+      { id: "dis_inj", group: "daily", name: "상해 후유장해", unit: "만원", amount: 1000, rate: 0.42, current: 0, goal: 3000, enabled: true }
+    ];     const EXTRA_COVERAGES = [
+      { id: "target_ca", group: "core", name: "표적항암약물허가치료", unit: "만원", amount: 2000, rate: 0.85, current: 0, goal: 3000, enabled: true },
+      { id: "chemo_rad", group: "core", name: "항암방사선·약물치료", unit: "만원", amount: 500, rate: 1.4, current: 0, goal: 1000, enabled: true },
+      { id: "stroke_ami", group: "core", name: "뇌졸중·급성심근경색 진단비", unit: "만원", amount: 1000, rate: 1.1, current: 0, goal: 2000, enabled: true },
+      { id: "cvd_surg", group: "core", name: "2대 질병 수술·혈전용해치료비", unit: "만원", amount: 1000, rate: 0.9, current: 0, goal: 2000, enabled: true },
+      { id: "care_giver", group: "care", name: "간병인 지원일당", unit: "만원/일", amount: 10, rate: 45.0, current: 0, goal: 15, enabled: true },
+      { id: "nursing_hosp", group: "care", name: "요양병원 입원일당", unit: "만원/일", amount: 2, rate: 75.0, current: 0, goal: 3, enabled: true },
+      { id: "fx_burn", group: "daily", name: "골절·화상 진단비", unit: "만원/회", amount: 30, rate: 6.5, current: 0, goal: 50, enabled: true },
+      { id: "cast_treat", group: "daily", name: "깁스치료비", unit: "만원/회", amount: 10, rate: 8.0, current: 0, goal: 20, enabled: true },
+      { id: "family_liab", group: "daily", name: "일상생활배상책임", unit: "만원", amount: 10000, rate: 0.04, current: 0, goal: 10000, enabled: true },
+      { id: "car_inj", group: "daily", name: "자동차사고부상치료비(자부상)", unit: "만원", amount: 1000, rate: 0.35, current: 0, goal: 2000, enabled: true }
+    ];     const GROUP_LABELS = {
+      core: "1축 · 핵심 진단 및 치료",
+      care: "2축 · 간병 및 장기 회복",
+      daily: "3축 · 일상생활·상해 리스크"
+    };     function cloneItems(items) {
+      return items.map((x) => ({ ...x }));
+    }     function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.items) && parsed.items.length > 0) {
+            return {
+              age: Number(parsed.age) || 35,
+              payYears: Number(parsed.payYears) || 20,
+              budget: Number(parsed.budget) || 120000,
+              items: parsed.items
+            };
+          }
+        }
+      } catch (_) {}
+      return {
+        age: 35,
+        payYears: 20,
+        budget: 120000,
+        items: cloneItems(BASE_COVERAGES)
+      };
+    }     let state = loadState();     function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }     function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.style.display = "none";
+      }, 1800);
+    }     function getAgeFactor(age) {
+      const safeAge = Math.max(1, Math.min(90, Number(age) || 35));
+      return Math.max(0.5, Number((1 + (safeAge - 35) * 0.01).toFixed(2)));
+    }     function calcItemMonthly(item) {
+      if (!item.enabled) return 0;
+      const amt = Math.max(0, Number(item.amount) || 0);
+      const rate = Math.max(0, Number(item.rate) || 0);
+      const factor = getAgeFactor(state.age);
+      return Math.round((amt * rate * factor) / 100) * 100;
+    }     function fmtWon(n) {
+      return `${Math.round(Number(n) || 0).toLocaleString("ko-KR")}원`;
+    }     function fmtNum(n) {
+      return Math.round(Number(n) || 0).toLocaleString("ko-KR");
+    }     function renderAll() {
+      document.getElementById("clientAge").value = state.age;
+      document.getElementById("payYears").value = state.payYears;
+      document.getElementById("targetBudget").value = state.budget;       renderCoverageList();
+      renderSummaryAndScript();
+      renderAnalysis();
+      saveState();
+    }     function renderCoverageList() {
+      const container = document.getElementById("coverageList");
+      container.innerHTML = "";       ["core", "care", "daily"].forEach((groupKey) => {
+        const groupItems = state.items.filter((it) => it.group === groupKey);
+        if (!groupItems.length) return;         const titleEl = document.createElement("div");
+        titleEl.className = "cov-group-title";
+        titleEl.textContent = GROUP_LABELS[groupKey];
+        container.appendChild(titleEl);         groupItems.forEach((item) => {
+          const monthly = calcItemMonthly(item);
+          const row = document.createElement("div");
+          row.className = `cov-item ${item.enabled ? "" : "disabled"}`;           row.innerHTML = `
+            <div class="cov-top">
+              <label class="cov-check">
+                <input type="checkbox" data-id="${item.id}" class="chk-item" ${item.enabled ? "checked" : ""} />
+                <div>
+                  <div class="cov-name">${escapeHtml(item.name)}</div>
+                  <div class="cov-sub">예시 단가 ${item.rate} · 나이계수 ${getAgeFactor(state.age)}</div>
+                </div>
+              </label>
+              <div class="cov-est">${fmtWon(monthly)}/월</div>
+            </div>
+            <div class="cov-bottom">
+              <div class="amount-box">
+                <input type="number" min="0" data-id="${item.id}" class="inp-amount" value="${item.amount}" />
+                <span class="unit">${escapeHtml(item.unit)}</span>
+              </div>
+              <button type="button" class="btn-danger btn-del" data-id="${item.id}">삭제</button>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+      });       container.querySelectorAll(".chk-item").forEach((chk) => {
+        chk.addEventListener("change", (e) => {
+          const target = state.items.find((x) => x.id === e.target.dataset.id);
+          if (target) {
+            target.enabled = e.target.checked;
+            renderSummaryAndScript();
+            renderAnalysis();
+            saveState();
+            e.target.closest(".cov-item").classList.toggle("disabled", !target.enabled);
+          }
+        });
+      });       container.querySelectorAll(".inp-amount").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const target = state.items.find((x) => x.id === e.target.dataset.id);
+          if (target) {
+            target.amount = Math.max(0, Number(e.target.value) || 0);
+            renderSummaryAndScript();
+            renderAnalysis();
+            saveState();
+          }
+        });
+      });       container.querySelectorAll(".btn-del").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const id = e.target.dataset.id;
+          state.items = state.items.filter((x) => x.id !== id);
+          renderAll();
+          showToast("담보를 목록에서 뺐습니다.");
+        });
+      });
+    }     function renderSummaryAndScript() {
+      const totalMonthly = state.items.reduce((sum, it) => sum + calcItemMonthly(it), 0);
+      const totalPay = totalMonthly * 12 * Math.max(1, Number(state.payYears) || 20);
+      const diff = totalMonthly - (Number(state.budget) || 0);
+      const diffText = diff > 0
+        ? `예산보다 ${fmtWon(diff)} 초과`
+        : diff < 0
+          ? `예산보다 ${fmtWon(Math.abs(diff))} 여유`
+          : "예산 딱 맞음";       document.getElementById("stickyMonthly").textContent = `예시 월 ${fmtWon(totalMonthly)}`;
+      document.getElementById("stickySummary").textContent = `총 납입 예시 ${fmtWon(totalPay)} · ${diffText}`;       const activeNames = state.items.filter((x) => x.enabled).map((x) => `${x.name}(${fmtNum(x.amount)}${x.unit})`);
+      const coreNames = state.items.filter((x) => x.enabled && x.group === "core").map((x) => x.name);
+      const careNames = state.items.filter((x) => x.enabled && x.group === "care").map((x) => x.name);
+      const dailyNames = state.items.filter((x) => x.enabled && x.group === "daily").map((x) => x.name);       const script = [
+        `[상담 초안 요약 · 만 ${state.age}세 기준 / 희망예산 ${fmtWon(state.budget)}]`,
+        `1. 도입: "오늘 말씀하신 기준대로 먼저 큰 틀을 잡아봤습니다. (예시 계산 ${fmtWon(totalMonthly)}/월, ${diffText})"`,
+        `2. 핵심 진단·치료(${coreNames.join(", ") || "선택 없음"}): "큰 병 진단과 실제 치료 과정에서 목돈과 치료 흐름을 함께 보는 축입니다."`,
+        `3. 간병·입원(${careNames.join(", ") || "선택 없음"}): "입원·회복 기간 돌봄과 생활 공백을 줄이기 위해 배치했습니다."`,
+        `4. 일상·상해(${dailyNames.join(", ") || "선택 없음"}): "생활 속 사고·배상 리스크는 예산 여유에 맞춰 조절할 수 있습니다."`,
+        `5. 안내: "지금 숫자는 구성 비율을 보는 예시이며, 확정 금액과 가입 조건은 현대해상 공식 설계서로 정확히 맞춰 드립니다."`,
+        `· 선택 항목: ${activeNames.join(", ") || "없음"}`
+      ].join("\n\n");       document.getElementById("scriptOutput").value = script;
+    }     function renderAnalysis() {
+      const tbody = document.getElementById("analysisBody");
+      tbody.innerHTML = "";       let goalCount = 0;
+      let beforeReached = 0;
+      let afterReached = 0;       state.items.forEach((it) => {
+        const added = it.enabled ? (Number(it.amount) || 0) : 0;
+        const curr = Number(it.current) || 0;
+        const goal = Number(it.goal) || 0;
+        const afterTotal = curr + added;
+        const gap = goal > 0 ? afterTotal - goal : 0;         if (goal > 0) {
+          goalCount += 1;
+          if (curr >= goal) beforeReached += 1;
+          if (afterTotal >= goal) afterReached += 1;
+        }         const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(it.name)}</strong><br><span class="unit">${escapeHtml(it.unit)}</span></td>
+          <td class="num"><input type="number" min="0" data-id="${it.id}" class="inp-curr" value="${curr}" /></td>
+          <td class="num">${fmtNum(added)}</td>
+          <td class="num"><strong>${fmtNum(afterTotal)}</strong></td>
+          <td class="num"><input type="number" min="0" data-id="${it.id}" class="inp-goal" value="${goal}" /></td>
+          <td class="num">${goal > 0 ? (gap >= 0 ? `+${fmtNum(gap)}` : fmtNum(gap)) : "-"}</td>
+        `;
+        tbody.appendChild(tr);
+      });       document.getElementById("statBefore").textContent = `${beforeReached} / ${goalCount}개`;
+      document.getElementById("statAfter").textContent = `${afterReached} / ${goalCount}개`;
+      document.getElementById("statRemain").textContent = `${Math.max(0, goalCount - afterReached)}개`;       tbody.querySelectorAll(".inp-curr").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const item = state.items.find((x) => x.id === e.target.dataset.id);
+          if (item) {
+            item.current = Math.max(0, Number(e.target.value) || 0);
+            renderAnalysis();
+            saveState();
+          }
+        });
+      });       tbody.querySelectorAll(".inp-goal").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const item = state.items.find((x) => x.id === e.target.dataset.id);
+          if (item) {
+            item.goal = Math.max(0, Number(e.target.value) || 0);
+            renderAnalysis();
+            saveState();
+          }
+        });
+      });
+    }     function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }     // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tabName = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+      });
+    });     document.getElementById("btnToAnalysis").addEventListener("click", () => {
+      document.querySelector('.tab-btn[data-tab="analysis"]').click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });     document.getElementById("clientAge").addEventListener("input", (e) => {
+      state.age = Number(e.target.value) || 35;
+      renderCoverageList();
+      renderSummaryAndScript();
+      saveState();
+    });     document.getElementById("payYears").addEventListener("input", (e) => {
+      state.payYears = Number(e.target.value) || 20;
+      renderSummaryAndScript();
+      saveState();
+    });     document.getElementById("targetBudget").addEventListener("input", (e) => {
+      state.budget = Number(e.target.value) || 0;
+      renderSummaryAndScript();
+      saveState();
+    });     document.getElementById("btnAddCoverage").addEventListener("click", () => {
+      const nameInput = document.getElementById("newName");
+      const group = document.getElementById("newGroup").value;
+      const amount = Math.max(0, Number(document.getElementById("newAmount").value) || 0);
+      const rate = Math.max(0, Number(document.getElementById("newRate").value) || 0);
+      const name = nameInput.value.trim();       if (!name) {
+        showToast("담보명을 입력해 주세요.");
+        nameInput.focus();
+        return;
+      }       const unit = group === "care" && name.includes("일당")
+        ? "만원/일"
+        : (name.includes("수술") || name.includes("골절") || name.includes("깁스"))
+          ? "만원/회"
+          : "만원";       state.items.push({
+        id: `custom_${Date.now()}`,
+        group,
+        name,
+        unit,
+        amount,
+        rate,
+        current: 0,
+        goal: amount,
+        enabled: true
+      });       nameInput.value = "";
+      renderAll();
+      showToast(`'${name}' 담보가 추가되었습니다.`);
+    });     document.getElementById("btnAddExtraPack").addEventListener("click", () => {
+      const existingIds = new Set(state.items.map((x) => x.id));
+      let addedCount = 0;
+      EXTRA_COVERAGES.forEach((ex) => {
+        if (!existingIds.has(ex.id)) {
+          state.items.push({ ...ex });
+          addedCount += 1;
+        }
+      });
+      renderAll();
+      showToast(addedCount > 0 ? `추가 보장 ${addedCount}개를 반영했습니다.` : "이미 추가 보장 예시가 모두 들어 있습니다.");
+    });     document.getElementById("btnResetDefault").addEventListener("click", () => {
+      state.items = cloneItems(BASE_COVERAGES);
+      renderAll();
+      showToast("기본 8종 담보로 복원했습니다.");
+    });     document.getElementById("btnCopyScript").addEventListener("click", async () => {
+      const text = document.getElementById("scriptOutput").value;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("상담 화법을 복사했습니다.");
+      } catch (_) {
+        const ta = document.getElementById("scriptOutput");
+        ta.select();
+        document.execCommand("copy");
+        showToast("상담 화법을 복사했습니다.");
+      }
+    });     document.getElementById("btnDownloadCsv").addEventListener("click", () => {
+      const header = ["구분", "담보명", "단위", "활성여부", "현재가입액", "시뮬추가액", "추가후합계", "목표가입액", "과부족"];
+      const rows = state.items.map((it) => {
+        const added = it.enabled ? Number(it.amount) || 0 : 0;
+        const curr = Number(it.current) || 0;
+        const goal = Number(it.goal) || 0;
+        const afterTotal = curr + added;
+        const gap = goal > 0 ? afterTotal - goal : 0;
+        return [
+          GROUP_LABELS[it.group],
+          it.name,
+          it.unit,
+          it.enabled ? "포함" : "제외",
+          curr,
+          added,
+          afterTotal,
+          goal,
+          gap
+        ];
+      });
+      const csv = "\uFEFF" + [header, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "보장분석_비교결과.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("CSV 파일을 내려받았습니다.");
+    });     renderAll();
+  </script>
+</body>
+</html>
+OCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>현대해상 건강보험 — 건강보험 보장 분석 &amp; 설계 시뮬레이터</title>
+  <style>
+    :root {
+      --bg: #0f2419;
+      --surface: #163123;
+      --surface-2: #1c3d2c;
+      --card-light: #e8efe9;
+      --ink: #eef5f0;
+      --muted: #a4bfb0;
+      --ink-dark: #142b1f;
+      --muted-dark: #4b6356;
+      --accent: #38b276;
+      --accent-2: #68d391;
+      --warn: #f6ad55;
+      --danger: #fc8181;
+      --border: rgba(238, 245, 240, 0.14);
+      --radius: 14px;
+    }     * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }     body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 96px;
+    }     .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }     /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 36, 25, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }     .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }     .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }     .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(104, 211, 145, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--accent-2);
+      font-size: 18px;
+      flex-shrink: 0;
+    }     .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.2px;
+    }     .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }     .badge-unofficial {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      white-space: nowrap;
+    }     /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 0 16px;
+      max-width: 720px;
+      margin: 0 auto;
+      overflow-x: auto;
+    }     .tab-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 12px;
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      white-space: nowrap;
+    }     .tab-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent-2);
+    }     .tab-panel {
+      display: none;
+      padding-top: 16px;
+    }     .tab-panel.active {
+      display: block;
+    }     /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }     .card-light {
+      background: var(--card-light);
+      color: var(--ink-dark);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }     .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 6px;
+    }     .card-light .eyebrow {
+      color: #1f6e46;
+    }     h1, h2, h3 {
+      margin: 0 0 8px;
+      letter-spacing: -0.3px;
+    }     h2 {
+      font-size: 20px;
+    }     h3 {
+      font-size: 15px;
+    }     .desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }     .card-light .desc {
+      color: var(--muted-dark);
+    }     /* Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }     .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }     @media (max-width: 520px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }     label.field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }     input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid rgba(238, 245, 240, 0.22);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }     input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-2);
+    }     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }     .btn:hover {
+      border-color: rgba(104, 211, 145, 0.5);
+    }     .btn-primary {
+      background: var(--accent);
+      color: #081a10;
+      border-color: var(--accent);
+    }     .btn-danger {
+      background: rgba(252, 129, 129, 0.12);
+      color: var(--danger);
+      border-color: rgba(252, 129, 129, 0.35);
+      padding: 6px 9px;
+      font-size: 12px;
+    }     .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }     /* Coverage List */
+    .cov-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-2);
+      margin: 14px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }     .cov-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }     .cov-item.disabled {
+      opacity: 0.55;
+    }     .cov-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }     .cov-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+      flex: 1;
+    }     .cov-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }     .cov-name {
+      font-weight: 700;
+      font-size: 14px;
+    }     .cov-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }     .cov-est {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent-2);
+      white-space: nowrap;
+    }     .cov-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-left: 27px;
+    }     .amount-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 210px;
+    }     .amount-box input {
+      text-align: right;
+      padding: 6px 8px;
+      font-size: 13px;
+    }     .unit {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }     /* Stats & Table */
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }     .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }     .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+    }     .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 3px;
+    }     .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 10px;
+    }     table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 13px;
+    }     th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }     th {
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }     td.num, th.num {
+      text-align: right;
+    }     td input[type="number"] {
+      width: 92px;
+      padding: 5px 7px;
+      font-size: 13px;
+      text-align: right;
+    }     /* Sticky Summary Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: rgba(15, 36, 25, 0.97);
+      border-top: 1px solid rgba(104, 211, 145, 0.35);
+      padding: 10px 16px;
+    }     .sticky-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }     .sticky-main {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-2);
+    }     .sticky-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }     .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #081a10;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      z-index: 40;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>   <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">+</div>
+        <div>
+          <div class="brand-title">현대해상 건강보험</div>
+          <div class="brand-sub">HEALTH PLAN STUDIO</div>
+        </div>
+      </div>
+      <div class="badge-unofficial">■ 비공식 예시 도구</div>
+    </div>
+    <nav class="tabs" aria-label="주요 메뉴">
+      <button class="tab-btn active" data-tab="sim">설계 시뮬레이터</button>
+      <button class="tab-btn" data-tab="analysis">보장 분석</button>
+      <button class="tab-btn" data-tab="guide">이용 안내</button>
+    </nav>
+  </header>   <main class="container">
+    <!-- TAB 1: 설계 시뮬레이터 -->
+    <section id="tab-sim" class="tab-panel active">
+      <div class="card">
+        <div class="eyebrow">01 · CLIENT DRAFT SETUP</div>
+        <h2>상담 초안 조건 설정</h2>
+        <p class="desc">나이·납입기간·월 희망예산에 맞춰 담보 구성 비율과 상담 초안을 잡아 보세요. (예시 계산용이며 정식 견적이 아닙니다.)</p>         <div class="grid-3">
+          <div>
+            <label class="field-label" for="clientAge">고객 나이 (만/세)</label>
+            <input id="clientAge" type="number" min="1" max="90" value="35" />
+          </div>
+          <div>
+            <label class="field-label" for="payYears">납입 기간 (년)</label>
+            <input id="payYears" type="number" min="5" max="40" value="20" />
+          </div>
+          <div>
+            <label class="field-label" for="targetBudget">월 희망 예산 (원)</label>
+            <input id="targetBudget" type="number" min="0" step="5000" value="120000" />
+          </div>
+        </div>         <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnAddExtraPack">추가 보장 예시 불러오기</button>
+          <button type="button" class="btn" id="btnResetDefault">기본 8종으로 초기화</button>
+        </div>
+      </div>       <!-- 새 담보 직접 추가 폼 -->
+      <div class="card">
+        <div class="eyebrow">CUSTOM COVERAGE</div>
+        <h3>원하는 담보 직접 추가하기</h3>
+        <p class="desc">상담 중 필요한 특약을 직접 넣고 뺄 수 있습니다. 추가한 항목은 보장 분석 탭에도 함께 반영됩니다.</p>         <div class="grid-2">
+          <div>
+            <label class="field-label" for="newName">담보명</label>
+            <input id="newName" type="text" placeholder="예: 표적항암약물허가치료" />
+          </div>
+          <div>
+            <label class="field-label" for="newGroup">보장 구분</label>
+            <select id="newGroup">
+              <option value="core">1축 · 핵심 진단 및 치료</option>
+              <option value="care">2축 · 간병 및 장기 회복</option>
+              <option value="daily">3축 · 일상생활·상해 리스크</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="newAmount">예시 가입액 (만원 또는 만원/일)</label>
+            <input id="newAmount" type="number" min="0" value="1000" />
+          </div>
+          <div>
+            <label class="field-label" for="newRate">가상 단가 (만원당 월 예시원)</label>
+            <input id="newRate" type="number" min="0" step="0.1" value="1.0" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnAddCoverage">+ 담보 목록에 추가</button>
+        </div>
+      </div>       <!-- 담보 목록 -->
+      <div class="card">
+        <div class="eyebrow">COVERAGE ITEMS</div>
+        <h3>담보 선택 및 금액 조정</h3>
+        <p class="desc">체크를 켜고 끄거나 금액을 수정해 보세요. 우측 <strong>삭제</strong>로 목록에서 뺄 수도 있습니다.</p>
+        <div id="coverageList"></div>
+      </div>       <!-- 상담 화법 초안 생성기 -->
+      <div class="card">
+        <div class="eyebrow">COUNSELING SCRIPT DRAFT</div>
+        <h3>선택 담보 기반 상담 화법 메모</h3>
+        <p class="desc">현재 체크된 담보와 예산 차이를 바탕으로 상담 시 설명 순서를 정리한 초안입니다.</p>
+        <textarea id="scriptOutput" rows="8" readonly></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnCopyScript">상담 화법 복사하기</button>
+        </div>
+      </div>
+    </section>     <!-- TAB 2: 보장 분석 -->
+    <section id="tab-analysis" class="tab-panel">
+      <div class="card">
+        <div class="eyebrow">COVERAGE CHECK</div>
+        <h2>기존 보장 분석</h2>
+        <p class="desc">현재 가입액과 목표 가입액을 입력해 설계 추가 전후 도달 담보 수를 비교하세요.</p>         <div class="stats-3">
+          <div class="stat-box">
+            <div class="stat-label">현재 목표액 도달</div>
+            <div class="stat-val" id="statBefore">0 / 0개</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">설계 추가 후 도달</div>
+            <div class="stat-val" id="statAfter">0 / 0개</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">추가 후 목표 미달</div>
+            <div class="stat-val" id="statRemain">0개</div>
+          </div>
+        </div>         <div class="btn-row">
+          <button type="button" class="btn" id="btnDownloadCsv">비교 결과 다운로드 (CSV)</button>
+        </div>         <p class="desc" style="margin-top:12px; margin-bottom:4px;">표를 옆으로 밀면 목표 가입액과 추가·부족액을 확인할 수 있습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>담보명</th>
+                <th class="num">현재 가입액</th>
+                <th class="num">시뮬 추가액</th>
+                <th class="num">추가 후 합계</th>
+                <th class="num">목표 가입액</th>
+                <th class="num">과부족</th>
+              </tr>
+            </thead>
+            <tbody id="analysisBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>     <!-- TAB 3: 이용 안내 -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="card-light">
+        <div class="eyebrow">01 · HEALTH COVERAGE PLANNER</div>
+        <h1>건강보험 보장 분석 &amp; 설계 시뮬레이터</h1>
+        <p class="desc">내 보장에 필요한 담보를 비교하고, 월 예산에 맞는 구성을 시험해 보세요.</p>
+      </div>       <div class="card">
+        <div class="eyebrow">REFERENCE NOTES</div>
+        <h2>이용 안내</h2>
+        <p class="desc">예시 결과를 해석하고 실제 계약을 확인하는 방법입니다.</p>
+        <p class="desc"><strong>1. 설계 조건 설정:</strong> 나이와 월 예산을 입력하고, 담보별 보장액을 조정하세요.</p>
+        <p class="desc"><strong>2. 현재 보장과 비교:</strong> 현재 가입액과 목표액을 같은 단위로 입력해 빈틈을 확인하세요.</p>
+        <p class="desc"><strong>3. 약관 확인:</strong> 정확한 보장 범위와 지급 조건은 현대해상 공식 상품·약관 기준을 확인하세요.</p>
+      </div>       <div class="card">
+        <div class="eyebrow">CALCULATION &amp; LIMITS</div>
+        <h3>계산 기준과 한계</h3>
+        <p class="desc">
+          이 앱은 현대해상과 제휴하지 않은 독립 상담 초안 도구입니다.
+          예시 월 보험료는 선택한 담보별로 <strong>보장액(만원) × 가상 단가 × 나이 계수</strong>를 계산하고,
+          각각 100원 단위로 반올림한 뒤 합산합니다. 나이 계수는 35세 기준 1이며 한 살당 0.01씩 달라지는 가정입니다.
+        </p>
+        <p class="desc">
+          예시 총 납입액은 월 보험료에 12와 납입 연수를 곱한 값입니다.
+          정식 보험료 견적, 가입 가능 여부 또는 보험금 지급 판단에는 사용할 수 없습니다.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://www.hi.co.kr" target="_blank" rel="noopener noreferrer">
+            현대해상 공식 홈페이지 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>   <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div>
+        <div class="sticky-main" id="stickyMonthly">예시 월 0원</div>
+        <div class="sticky-sub" id="stickySummary">총 납입 예시 0원 · 예산 대비 0원</div>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnToAnalysis">보장 분석 보기</button>
+    </div>
+  </div>   <script>
+    const STORAGE_KEY = "hi_health_sim_state_v1";     const BASE_COVERAGES = [
+      { id: "ca_gen", group: "core", name: "일반암 진단비", unit: "만원", amount: 3000, rate: 0.93, current: 2000, goal: 5000, enabled: true },
+      { id: "ca_sim", group: "core", name: "유사암 진단비", unit: "만원", amount: 600, rate: 0.62, current: 300, goal: 1000, enabled: true },
+      { id: "cvd", group: "core", name: "뇌혈관질환 진단비", unit: "만원", amount: 2000, rate: 0.96, current: 1000, goal: 3000, enabled: true },
+      { id: "ihd", group: "core", name: "허혈성심장질환 진단비", unit: "만원", amount: 2000, rate: 0.89, current: 1000, goal: 3000, enabled: true },
+      { id: "surg_dis", group: "care", name: "질병 수술비", unit: "만원/회", amount: 30, rate: 21.0, current: 20, goal: 50, enabled: true },
+      { id: "hosp_day", group: "care", name: "입원 일당", unit: "만원/일", amount: 3, rate: 160.0, current: 1, goal: 4, enabled: true },
+      { id: "surg_inj", group: "daily", name: "상해 수술비", unit: "만원/회", amount: 50, rate: 8.8, current: 0, goal: 50, enabled: true },
+      { id: "dis_inj", group: "daily", name: "상해 후유장해", unit: "만원", amount: 1000, rate: 0.42, current: 0, goal: 3000, enabled: true }
+    ];     const EXTRA_COVERAGES = [
+      { id: "target_ca", group: "core", name: "표적항암약물허가치료", unit: "만원", amount: 2000, rate: 0.85, current: 0, goal: 3000, enabled: true },
+      { id: "chemo_rad", group: "core", name: "항암방사선·약물치료", unit: "만원", amount: 500, rate: 1.4, current: 0, goal: 1000, enabled: true },
+      { id: "stroke_ami", group: "core", name: "뇌졸중·급성심근경색 진단비", unit: "만원", amount: 1000, rate: 1.1, current: 0, goal: 2000, enabled: true },
+      { id: "cvd_surg", group: "core", name: "2대 질병 수술·혈전용해치료비", unit: "만원", amount: 1000, rate: 0.9, current: 0, goal: 2000, enabled: true },
+      { id: "care_giver", group: "care", name: "간병인 지원일당", unit: "만원/일", amount: 10, rate: 45.0, current: 0, goal: 15, enabled: true },
+      { id: "nursing_hosp", group: "care", name: "요양병원 입원일당", unit: "만원/일", amount: 2, rate: 75.0, current: 0, goal: 3, enabled: true },
+      { id: "fx_burn", group: "daily", name: "골절·화상 진단비", unit: "만원/회", amount: 30, rate: 6.5, current: 0, goal: 50, enabled: true },
+      { id: "cast_treat", group: "daily", name: "깁스치료비", unit: "만원/회", amount: 10, rate: 8.0, current: 0, goal: 20, enabled: true },
+      { id: "family_liab", group: "daily", name: "일상생활배상책임", unit: "만원", amount: 10000, rate: 0.04, current: 0, goal: 10000, enabled: true },
+      { id: "car_inj", group: "daily", name: "자동차사고부상치료비(자부상)", unit: "만원", amount: 1000, rate: 0.35, current: 0, goal: 2000, enabled: true }
+    ];     const GROUP_LABELS = {
+      core: "1축 · 핵심 진단 및 치료",
+      care: "2축 · 간병 및 장기 회복",
+      daily: "3축 · 일상생활·상해 리스크"
+    };     function cloneItems(items) {
+      return items.map((x) => ({ ...x }));
+    }     function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.items) && parsed.items.length > 0) {
+            return {
+              age: Number(parsed.age) || 35,
+              payYears: Number(parsed.payYears) || 20,
+              budget: Number(parsed.budget) || 120000,
+              items: parsed.items
+            };
+          }
+        }
+      } catch (_) {}
+      return {
+        age: 35,
+        payYears: 20,
+        budget: 120000,
+        items: cloneItems(BASE_COVERAGES)
+      };
+    }     let state = loadState();     function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }     function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.style.display = "none";
+      }, 1800);
+    }     function getAgeFactor(age) {
+      const safeAge = Math.max(1, Math.min(90, Number(age) || 35));
+      return Math.max(0.5, Number((1 + (safeAge - 35) * 0.01).toFixed(2)));
+    }     function calcItemMonthly(item) {
+      if (!item.enabled) return 0;
+      const amt = Math.max(0, Number(item.amount) || 0);
+      const rate = Math.max(0, Number(item.rate) || 0);
+      const factor = getAgeFactor(state.age);
+      return Math.round((amt * rate * factor) / 100) * 100;
+    }     function fmtWon(n) {
+      return `${Math.round(Number(n) || 0).toLocaleString("ko-KR")}원`;
+    }     function fmtNum(n) {
+      return Math.round(Number(n) || 0).toLocaleString("ko-KR");
+    }     function renderAll() {
+      document.getElementById("clientAge").value = state.age;
+      document.getElementById("payYears").value = state.payYears;
+      document.getElementById("targetBudget").value = state.budget;       renderCoverageList();
+      renderSummaryAndScript();
+      renderAnalysis();
+      saveState();
+    }     function renderCoverageList() {
+      const container = document.getElementById("coverageList");
+      container.innerHTML = "";       ["core", "care", "daily"].forEach((groupKey) => {
+        const groupItems = state.items.filter((it) => it.group === groupKey);
+        if (!groupItems.length) return;         const titleEl = document.createElement("div");
+        titleEl.className = "cov-group-title";
+        titleEl.textContent = GROUP_LABELS[groupKey];
+        container.appendChild(titleEl);         groupItems.forEach((item) => {
+          const monthly = calcItemMonthly(item);
+          const row = document.createElement("div");
+          row.className = `cov-item ${item.enabled ? "" : "disabled"}`;           row.innerHTML = `
+            <div class="cov-top">
+              <label class="cov-check">
+                <input type="checkbox" data-id="${item.id}" class="chk-item" ${item.enabled ? "checked" : ""} />
+                <div>
+                  <div class="cov-name">${escapeHtml(item.name)}</div>
+                  <div class="cov-sub">예시 단가 ${item.rate} · 나이계수 ${getAgeFactor(state.age)}</div>
+                </div>
+              </label>
+              <div class="cov-est">${fmtWon(monthly)}/월</div>
+            </div>
+            <div class="cov-bottom">
+              <div class="amount-box">
+                <input type="number" min="0" data-id="${item.id}" class="inp-amount" value="${item.amount}" />
+                <span class="unit">${escapeHtml(item.unit)}</span>
+              </div>
+              <button type="button" class="btn-danger btn-del" data-id="${item.id}">삭제</button>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+      });       container.querySelectorAll(".chk-item").forEach((chk) => {
+        chk.addEventListener("change", (e) => {
+          const target = state.items.find((x) => x.id === e.target.dataset.id);
+          if (target) {
+            target.enabled = e.target.checked;
+            renderSummaryAndScript();
+            renderAnalysis();
+            saveState();
+            e.target.closest(".cov-item").classList.toggle("disabled", !target.enabled);
+          }
+        });
+      });       container.querySelectorAll(".inp-amount").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const target = state.items.find((x) => x.id === e.target.dataset.id);
+          if (target) {
+            target.amount = Math.max(0, Number(e.target.value) || 0);
+            renderSummaryAndScript();
+            renderAnalysis();
+            saveState();
+          }
+        });
+      });       container.querySelectorAll(".btn-del").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const id = e.target.dataset.id;
+          state.items = state.items.filter((x) => x.id !== id);
+          renderAll();
+          showToast("담보를 목록에서 뺐습니다.");
+        });
+      });
+    }     function renderSummaryAndScript() {
+      const totalMonthly = state.items.reduce((sum, it) => sum + calcItemMonthly(it), 0);
+      const totalPay = totalMonthly * 12 * Math.max(1, Number(state.payYears) || 20);
+      const diff = totalMonthly - (Number(state.budget) || 0);
+      const diffText = diff > 0
+        ? `예산보다 ${fmtWon(diff)} 초과`
+        : diff < 0
+          ? `예산보다 ${fmtWon(Math.abs(diff))} 여유`
+          : "예산 딱 맞음";       document.getElementById("stickyMonthly").textContent = `예시 월 ${fmtWon(totalMonthly)}`;
+      document.getElementById("stickySummary").textContent = `총 납입 예시 ${fmtWon(totalPay)} · ${diffText}`;       const activeNames = state.items.filter((x) => x.enabled).map((x) => `${x.name}(${fmtNum(x.amount)}${x.unit})`);
+      const coreNames = state.items.filter((x) => x.enabled && x.group === "core").map((x) => x.name);
+      const careNames = state.items.filter((x) => x.enabled && x.group === "care").map((x) => x.name);
+      const dailyNames = state.items.filter((x) => x.enabled && x.group === "daily").map((x) => x.name);       const script = [
+        `[상담 초안 요약 · 만 ${state.age}세 기준 / 희망예산 ${fmtWon(state.budget)}]`,
+        `1. 도입: "오늘 말씀하신 기준대로 먼저 큰 틀을 잡아봤습니다. (예시 계산 ${fmtWon(totalMonthly)}/월, ${diffText})"`,
+        `2. 핵심 진단·치료(${coreNames.join(", ") || "선택 없음"}): "큰 병 진단과 실제 치료 과정에서 목돈과 치료 흐름을 함께 보는 축입니다."`,
+        `3. 간병·입원(${careNames.join(", ") || "선택 없음"}): "입원·회복 기간 돌봄과 생활 공백을 줄이기 위해 배치했습니다."`,
+        `4. 일상·상해(${dailyNames.join(", ") || "선택 없음"}): "생활 속 사고·배상 리스크는 예산 여유에 맞춰 조절할 수 있습니다."`,
+        `5. 안내: "지금 숫자는 구성 비율을 보는 예시이며, 확정 금액과 가입 조건은 현대해상 공식 설계서로 정확히 맞춰 드립니다."`,
+        `· 선택 항목: ${activeNames.join(", ") || "없음"}`
+      ].join("\n\n");       document.getElementById("scriptOutput").value = script;
+    }     function renderAnalysis() {
+      const tbody = document.getElementById("analysisBody");
+      tbody.innerHTML = "";       let goalCount = 0;
+      let beforeReached = 0;
+      let afterReached = 0;       state.items.forEach((it) => {
+        const added = it.enabled ? (Number(it.amount) || 0) : 0;
+        const curr = Number(it.current) || 0;
+        const goal = Number(it.goal) || 0;
+        const afterTotal = curr + added;
+        const gap = goal > 0 ? afterTotal - goal : 0;         if (goal > 0) {
+          goalCount += 1;
+          if (curr >= goal) beforeReached += 1;
+          if (afterTotal >= goal) afterReached += 1;
+        }         const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(it.name)}</strong><br><span class="unit">${escapeHtml(it.unit)}</span></td>
+          <td class="num"><input type="number" min="0" data-id="${it.id}" class="inp-curr" value="${curr}" /></td>
+          <td class="num">${fmtNum(added)}</td>
+          <td class="num"><strong>${fmtNum(afterTotal)}</strong></td>
+          <td class="num"><input type="number" min="0" data-id="${it.id}" class="inp-goal" value="${goal}" /></td>
+          <td class="num">${goal > 0 ? (gap >= 0 ? `+${fmtNum(gap)}` : fmtNum(gap)) : "-"}</td>
+        `;
+        tbody.appendChild(tr);
+      });       document.getElementById("statBefore").textContent = `${beforeReached} / ${goalCount}개`;
+      document.getElementById("statAfter").textContent = `${afterReached} / ${goalCount}개`;
+      document.getElementById("statRemain").textContent = `${Math.max(0, goalCount - afterReached)}개`;       tbody.querySelectorAll(".inp-curr").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const item = state.items.find((x) => x.id === e.target.dataset.id);
+          if (item) {
+            item.current = Math.max(0, Number(e.target.value) || 0);
+            renderAnalysis();
+            saveState();
+          }
+        });
+      });       tbody.querySelectorAll(".inp-goal").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const item = state.items.find((x) => x.id === e.target.dataset.id);
+          if (item) {
+            item.goal = Math.max(0, Number(e.target.value) || 0);
+            renderAnalysis();
+            saveState();
+          }
+        });
+      });
+    }     function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }     // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tabName = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+      });
+    });     document.getElementById("btnToAnalysis").addEventListener("click", () => {
+      document.querySelector('.tab-btn[data-tab="analysis"]').click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });     document.getElementById("clientAge").addEventListener("input", (e) => {
+      state.age = Number(e.target.value) || 35;
+      renderCoverageList();
+      renderSummaryAndScript();
+      saveState();
+    });     document.getElementById("payYears").addEventListener("input", (e) => {
+      state.payYears = Number(e.target.value) || 20;
+      renderSummaryAndScript();
+      saveState();
+    });     document.getElementById("targetBudget").addEventListener("input", (e) => {
+      state.budget = Number(e.target.value) || 0;
+      renderSummaryAndScript();
+      saveState();
+    });     document.getElementById("btnAddCoverage").addEventListener("click", () => {
+      const nameInput = document.getElementById("newName");
+      const group = document.getElementById("newGroup").value;
+      const amount = Math.max(0, Number(document.getElementById("newAmount").value) || 0);
+      const rate = Math.max(0, Number(document.getElementById("newRate").value) || 0);
+      const name = nameInput.value.trim();       if (!name) {
+        showToast("담보명을 입력해 주세요.");
+        nameInput.focus();
+        return;
+      }       const unit = group === "care" && name.includes("일당")
+        ? "만원/일"
+        : (name.includes("수술") || name.includes("골절") || name.includes("깁스"))
+          ? "만원/회"
+          : "만원";       state.items.push({
+        id: `custom_${Date.now()}`,
+        group,
+        name,
+        unit,
+        amount,
+        rate,
+        current: 0,
+        goal: amount,
+        enabled: true
+      });       nameInput.value = "";
+      renderAll();
+      showToast(`'${name}' 담보가 추가되었습니다.`);
+    });     document.getElementById("btnAddExtraPack").addEventListener("click", () => {
+      const existingIds = new Set(state.items.map((x) => x.id));
+      let addedCount = 0;
+      EXTRA_COVERAGES.forEach((ex) => {
+        if (!existingIds.has(ex.id)) {
+          state.items.push({ ...ex });
+          addedCount += 1;
+        }
+      });
+      renderAll();
+      showToast(addedCount > 0 ? `추가 보장 ${addedCount}개를 반영했습니다.` : "이미 추가 보장 예시가 모두 들어 있습니다.");
+    });     document.getElementById("btnResetDefault").addEventListener("click", () => {
+      state.items = cloneItems(BASE_COVERAGES);
+      renderAll();
+      showToast("기본 8종 담보로 복원했습니다.");
+    });     document.getElementById("btnCopyScript").addEventListener("click", async () => {
+      const text = document.getElementById("scriptOutput").value;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("상담 화법을 복사했습니다.");
+      } catch (_) {
+        const ta = document.getElementById("scriptOutput");
+        ta.select();
+        document.execCommand("copy");
+        showToast("상담 화법을 복사했습니다.");
+      }
+    });     document.getElementById("btnDownloadCsv").addEventListener("click", () => {
+      const header = ["구분", "담보명", "단위", "활성여부", "현재가입액", "시뮬추가액", "추가후합계", "목표가입액", "과부족"];
+      const rows = state.items.map((it) => {
+        const added = it.enabled ? Number(it.amount) || 0 : 0;
+        const curr = Number(it.current) || 0;
+        const goal = Number(it.goal) || 0;
+        const afterTotal = curr + added;
+        const gap = goal > 0 ? afterTotal - goal : 0;
+        return [
+          GROUP_LABELS[it.group],
+          it.name,
+          it.unit,
+          it.enabled ? "포함" : "제외",
+          curr,
+          added,
+          afterTotal,
+          goal,
+          gap
+        ];
+      });
+      const csv = "\uFEFF" + [header, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "보장분석_비교결과.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("CSV 파일을 내려받았습니다.");
+    });     renderAll();
+  </script>
+</body>
+</html>
